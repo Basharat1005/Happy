@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Sabira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: #0f0f14;
+  color: #e6e6eb;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  color: rgba(255,255,255,0.05);
+  font-size: 0.8rem;
+  padding: 16px;
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+.wrapper {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: #16161d;
+  max-width: 620px;
+  width: 92%;
+  padding: 26px;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* HEADER */
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  margin-bottom: 12px;
+}
+
+/* PRANK */
+.prank {
+  position: relative;
+  height: 95px;
+  margin-bottom: 18px;
+}
+
+.prank h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 9px 20px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.yes {
+  background: #ff6b81;
+  color: white;
+}
+
+.no {
+  background: #888;
+  color: white;
+  position: absolute;
+}
+
+/* TEXT */
+#log {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 16px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- GREETING -->
+    <div class="header">
+      <h1>Hey Sabira 🙂</h1>
+    </div>
+
+    <!-- PRANK -->
+    <div class="prank" id="prank">
+      <h3>Do you want to see something insane from me?</h3>
+      <button class="yes" onclick="yesClicked()">Yes 😏</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()">No 😈</button>
+    </div>
+
+    <!-- TYPING TEXT -->
+    <div id="log"></div>
+
+    <!-- FINAL LINE -->
+    <div class="footer">
+      Now study. You stubborn.
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* BACKGROUND TYPING */
+const bgText = `
+[boot] calm.exe
+[info] exams detected
+[warn] overthinking active
+[log] panic routine loading
+[info] philosopher quoted
+`;
+
+let bgI = 0;
+const bgDiv = document.getElementById("bg");
+
+function typeBG() {
+  if (bgI < bgText.length) {
+    bgDiv.textContent += bgText.charAt(bgI);
+    bgI++;
+    setTimeout(typeBG, 45);
+  }
+}
+typeBG();
+
+/* RUNAWAY NO */
+function moveNo() {
+  const box = document.querySelector(".prank");
+  const btn = document.getElementById("noBtn");
+  const maxX = box.clientWidth - btn.clientWidth;
+  const maxY = box.clientHeight - btn.clientHeight;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+
+/* YES CLICK */
+function yesClicked() {
+  document.getElementById("prank").innerHTML =
+    "<p style='font-size:0.85rem;color:#aaa'>Relax. That was it 😌</p>";
+}
+
+/* MAIN TYPING TEXT (COMPACT) */
+const logLines = [
+  "Zyada tension mat lo, exams mein abhi time hai.\n",
+  "Sabse pehle ghabrana bilkul nahi hai…\n",
+  "Bas thoda sa panic, phir full panic,\n",
+  "phir ‘mera kuch nahi hoga’,\n",
+  "aur end mein jaake padhna start karna —\n",
+  "ye syllabus ka natural order hai. 😌📚\n",
+  "By famous philosopher Guru Overconfidence Das 😂"
+];
+
+let line = 0, char = 0;
+const logDiv = document.getElementById("log");
+
+function typeLog() {
+  if (line < logLines.length) {
+    if (char < logLines[line].length) {
+      logDiv.textContent += logLines[line].charAt(char);
+      char++;
+      setTimeout(typeLog, 28);
+    } else {
+      line++;
+      char = 0;
+      setTimeout(typeLog, 350);
+    }
+  }
+}
+typeLog();
+</script>
+
+</body>
+</html>
